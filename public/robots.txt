@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://manda-remito.vercel.app/sitemap.xml

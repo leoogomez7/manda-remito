@@ -15,9 +15,15 @@ export const Route = createFileRoute("/")({
   component: Dashboard,
   head: () => ({
     meta: [
-      { title: "Manda Remito" },
-      { name: "description", content: "Resumen de remitos, ingresos y métodos de pago." },
+      { title: "Manda Remito | Generador de Remitos y Recibos" },
+      {
+        name: "description",
+        content:
+          "Generá remitos y recibos profesionales online con Manda Remito. Registrá clientes, productos y pagos, y descargá comprobantes en PDF.",
+      },
+      { name: "robots", content: "index, follow" },
     ],
+    links: [{ rel: "canonical", href: "https://manda-remito.vercel.app/" }],
   }),
 });
 

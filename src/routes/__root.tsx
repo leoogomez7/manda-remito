@@ -81,6 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      {
+        name: "google-site-verification",
+        content: "T2IFNsSSGhSAF5JqtR-bhBUrI8t7y2jWNVRedEmgG7w",
+      },
       { title: "Manda Remito — Generador de remitos y recibos" },
       {
         name: "description",
@@ -100,6 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Manda Remito Pro is a professional web application for generating remitos and receipts." },
       { property: "og:description", content: "Manda Remito Pro is a professional web application for generating remitos and receipts." },
       { name: "twitter:description", content: "Manda Remito Pro is a professional web application for generating remitos and receipts." },
+      { name: "robots", content: "index, follow" },
     ],
     links: [
       {
@@ -145,6 +150,7 @@ function RootComponent() {
                   <main className="min-w-0 flex-1">
                     <Outlet />
                   </main>
+                  <AppFooter />
                 </div>
               </div>
               <Toaster theme="dark" position="top-right" richColors />
@@ -228,6 +234,14 @@ function AppHeader() {
     <header className="sticky top-0 z-40 flex h-14 items-center gap-3 border-b border-border/60 bg-background/60 px-4 backdrop-blur">
       <SidebarTrigger />
       <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Manda Remito</div>
+      <a
+        href="https://lrg-web-developer.vercel.app"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="ml-auto max-w-44 text-right text-[9px] leading-tight text-muted-foreground transition-colors hover:text-foreground sm:max-w-none sm:text-[10px]"
+      >
+        Web diseñada por lrg-web-developer.vercel.app
+      </a>
       {sidebarCollapsed && isAuthenticated && user?.email && (
         <div className="ml-auto flex min-w-0 items-center gap-2">
           {planIsActive && subscription && (
@@ -252,5 +266,20 @@ function AppHeader() {
         </div>
       )}
     </header>
+  );
+}
+
+function AppFooter() {
+  return (
+    <footer className="border-t border-border/60 bg-background/60 px-4 py-3 text-center backdrop-blur">
+      <a
+        href="https://lrg-web-developer.vercel.app"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+      >
+        Web diseñada por lrg-web-developer.vercel.app
+      </a>
+    </footer>
   );
 }

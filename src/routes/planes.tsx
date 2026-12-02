@@ -17,7 +17,18 @@ export const Route = createFileRoute("/planes")({
     payment_id: typeof search.payment_id === "string" || typeof search.payment_id === "number" ? String(search.payment_id) : undefined,
   }),
   component: PlanesPage,
-  head: () => ({ meta: [{ title: "Planes de pago" }, { name: "description", content: "Planes de Manda Remito." }] }),
+  head: () => ({
+    meta: [
+      { title: "Planes de Pago para Generar Remitos | Manda Remito" },
+      {
+        name: "description",
+        content:
+          "Consultá los planes de Manda Remito y elegí la opción ideal para generar remitos y recibos profesionales.",
+      },
+      { name: "robots", content: "index, follow" },
+    ],
+    links: [{ rel: "canonical", href: "https://manda-remito.vercel.app/planes" }],
+  }),
 });
 
 function PlanesPage() {

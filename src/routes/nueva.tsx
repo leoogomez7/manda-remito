@@ -83,9 +83,15 @@ export const Route = createFileRoute("/nueva")({
   component: NuevaFactura,
   head: () => ({
     meta: [
-      { title: "Generar remito" },
-      { name: "description", content: "Generá un remito o recibo profesional." },
+      { title: "Generar Remito Online y Descargar PDF | Manda Remito" },
+      {
+        name: "description",
+        content:
+          "Creá un remito o recibo profesional online. Completá productos, clientes y datos de pago y generá el PDF al instante.",
+      },
+      { name: "robots", content: "index, follow" },
     ],
+    links: [{ rel: "canonical", href: "https://manda-remito.vercel.app/nueva" }],
   }),
 });
 
