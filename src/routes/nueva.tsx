@@ -83,7 +83,7 @@ export const Route = createFileRoute("/nueva")({
   component: NuevaFactura,
   head: () => ({
     meta: [
-      { title: "Nuevo remito | Manda Remito" },
+      { title: "Generador de remito" },
       {
         name: "description",
         content:

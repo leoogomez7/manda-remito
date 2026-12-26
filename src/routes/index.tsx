@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
         content:
           "Generá remitos y recibos online con Manda Remito. Cargá clientes, productos y pagos, y descargá comprobantes profesionales en PDF de forma rápida.",
       },
-      { name: "robots", content: "index, follow" },
+      { name: "robots", content: "noindex, follow" },
     ],
     links: [{ rel: "canonical", href: "https://manda-remito.vercel.app/" }],
   }),

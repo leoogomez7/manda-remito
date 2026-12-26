@@ -25,7 +25,7 @@ export const Route = createFileRoute("/planes")({
         content:
           "Consultá los planes de Manda Remito y elegí la opción ideal para generar remitos y recibos profesionales.",
       },
-      { name: "robots", content: "index, follow" },
+      { name: "robots", content: "noindex, follow" },
     ],
     links: [{ rel: "canonical", href: "https://manda-remito.vercel.app/planes" }],
   }),

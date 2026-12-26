@@ -105,7 +105,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Manda Remito Pro is a professional web application for generating remitos and receipts." },
       { property: "og:description", content: "Manda Remito Pro is a professional web application for generating remitos and receipts." },
       { name: "twitter:description", content: "Manda Remito Pro is a professional web application for generating remitos and receipts." },
-      { name: "robots", content: "index, follow" },
     ],
     links: [
       {
