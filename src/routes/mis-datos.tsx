@@ -15,6 +15,7 @@ export const Route = createFileRoute("/mis-datos")({
     meta: [
       { title: "Mis datos" },
       { name: "description", content: "Configura los datos de tu empresa para tus remitos." },
+      { name: "robots", content: "noindex, follow" },
     ],
   }),
 });

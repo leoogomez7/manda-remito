@@ -105,6 +105,7 @@ export const Route = createFileRoute("/historial")({
     meta: [
       { title: "Remitos emitidos" },
       { name: "description", content: "Historial de remitos y recibos generados." },
+      { name: "robots", content: "noindex, follow" },
     ],
   }),
 });

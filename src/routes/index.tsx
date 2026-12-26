@@ -15,11 +15,11 @@ export const Route = createFileRoute("/")({
   component: Dashboard,
   head: () => ({
     meta: [
-      { title: "Manda Remito | Generador de Remitos y Recibos" },
+      { title: "Generador de remito | Manda Remito" },
       {
         name: "description",
         content:
-          "Generá remitos y recibos profesionales online con Manda Remito. Registrá clientes, productos y pagos, y descargá comprobantes en PDF.",
+          "Generá remitos y recibos online con Manda Remito. Cargá clientes, productos y pagos, y descargá comprobantes profesionales en PDF de forma rápida.",
       },
       { name: "robots", content: "index, follow" },
     ],

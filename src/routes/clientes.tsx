@@ -27,6 +27,7 @@ export const Route = createFileRoute("/clientes")({
     meta: [
       { title: "Clientes" },
       { name: "description", content: "Administra tus clientes y consulta sus remitos." },
+      { name: "robots", content: "noindex, follow" },
     ],
   }),
 });

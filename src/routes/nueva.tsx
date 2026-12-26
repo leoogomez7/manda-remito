@@ -83,11 +83,11 @@ export const Route = createFileRoute("/nueva")({
   component: NuevaFactura,
   head: () => ({
     meta: [
-      { title: "Generar Remito Online y Descargar PDF | Manda Remito" },
+      { title: "Nuevo remito | Manda Remito" },
       {
         name: "description",
         content:
-          "Creá un remito o recibo profesional online. Completá productos, clientes y datos de pago y generá el PDF al instante.",
+          "Creá un nuevo remito o recibo online: completá los datos del cliente, agregá productos y descargá un comprobante profesional en PDF.",
       },
       { name: "robots", content: "index, follow" },
     ],

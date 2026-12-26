@@ -61,6 +61,7 @@ export const Route = createFileRoute("/borradores")({
     meta: [
       { title: "Remitos borradores" },
       { name: "description", content: "Borradores guardados en tu workspace." },
+      { name: "robots", content: "noindex, follow" },
     ],
   }),
 });

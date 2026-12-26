@@ -29,6 +29,7 @@ export const Route = createFileRoute("/papelera")({
     meta: [
       { title: "Papelera" },
       { name: "description", content: "Remitos y borradores eliminados recientemente." },
+      { name: "robots", content: "noindex, follow" },
     ],
   }),
 });
