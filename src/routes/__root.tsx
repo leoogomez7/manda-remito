@@ -11,7 +11,6 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
-import logo from "@/assets/logo.png";
 import { SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import { Toaster } from "@/components/ui/sonner";
@@ -86,25 +85,31 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "google-site-verification",
         content: "T2IFNsSSGhSAF5JqtR-bhBUrI8t7y2jWNVRedEmgG7w",
       },
-      { title: "Manda Remito — Generador de remitos y recibos" },
+      { title: "Manda Remito | Generador de remitos y recibos" },
       {
         name: "description",
         content:
-          "Manda Remito: genera remitos y recibos profesionales en segundos. Estética neon, PDF al instante e historial integrado.",
+          "Generá remitos y recibos online con Manda Remito. Cargá clientes, productos y pagos, y descargá comprobantes profesionales en PDF de forma rápida.",
       },
       { name: "author", content: "Leonardo Roque Gómez" },
-      { property: "og:title", content: "Manda Remito — Generador de remitos y recibos" },
+      { property: "og:title", content: "Manda Remito | Generador de remitos y recibos" },
       {
         property: "og:description",
-        content: "Generador profesional de remitos y recibos.",
+        content:
+          "Generá remitos y recibos online con Manda Remito. Cargá clientes, productos y pagos, y descargá comprobantes profesionales en PDF de forma rápida.",
       },
+      { property: "og:site_name", content: "Manda Remito" },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://manda-remito.vercel.app/" },
+      { property: "og:image", content: "https://manda-remito.vercel.app/favicon.png" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@MandaFactura" },
-      { name: "twitter:title", content: "Manda Remito — Generador de remitos y recibos" },
-      { name: "description", content: "Manda Remito Pro is a professional web application for generating remitos and receipts." },
-      { property: "og:description", content: "Manda Remito Pro is a professional web application for generating remitos and receipts." },
-      { name: "twitter:description", content: "Manda Remito Pro is a professional web application for generating remitos and receipts." },
+      { name: "twitter:title", content: "Manda Remito | Generador de remitos y recibos" },
+      {
+        name: "twitter:description",
+        content:
+          "Generá remitos y recibos online con Manda Remito. Cargá clientes, productos y pagos, y descargá comprobantes profesionales en PDF de forma rápida.",
+      },
+      { name: "twitter:image", content: "https://manda-remito.vercel.app/favicon.png" },
     ],
     links: [
       {
@@ -113,7 +118,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "icon",
-        href: logo,
+        href: "/favicon.png",
         type: "image/png",
       },
     ],
