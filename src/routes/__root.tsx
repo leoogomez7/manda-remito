@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Globe, Instagram } from "lucide-react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -271,15 +272,31 @@ function AppHeader() {
 
 function AppFooter() {
   return (
-    <footer className="border-t border-border/60 bg-background/60 px-4 py-3 text-center backdrop-blur">
-      <a
-        href="https://lrg-web-developer.vercel.app"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-xs text-muted-foreground transition-colors hover:text-foreground"
-      >
-        Web diseñada por lrg-web-developer.vercel.app
-      </a>
+    <footer className="border-t border-border/60 bg-background/80 px-4 py-5 text-center backdrop-blur">
+      <p className="text-[11px] text-muted-foreground">
+        © 2026 Manda Remito. Todos los derechos reservados.
+      </p>
+      <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground">
+        <span>¿Necesitás una página web? Seguinos en Instagram y conocé LRG Web Developer.</span>
+        <a
+          href="https://www.instagram.com/lrg.web.developer"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 underline-offset-4 transition-colors hover:text-(--neon-cyan) hover:underline"
+        >
+          <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
+          Instagram
+        </a>
+        <a
+          href="https://lrg-web-developer.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 underline-offset-4 transition-colors hover:text-(--neon-cyan) hover:underline"
+        >
+          <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+          LRG Web Developer
+        </a>
+      </div>
     </footer>
   );
 }

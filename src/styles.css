@@ -143,6 +143,27 @@
 @layer base {
   * {
     border-color: var(--color-border);
+    scrollbar-color: var(--neon-cyan) var(--background);
+    scrollbar-width: thin;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    border: 2px solid var(--background);
+    border-radius: 9999px;
+    background: linear-gradient(180deg, var(--neon-cyan), var(--neon-fuchsia));
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #66f0ff, #ff66e5);
   }
 
   body {
