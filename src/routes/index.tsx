@@ -3,7 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Clock3, Files, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AuthRequiredCard } from "@/components/auth-required-card";
 import { PAGE_CONTAINER_CLASS, cn } from "@/lib/utils";
+import { useAppAuth } from "@/lib/auth";
 import {
   formatMoney,
   getInvoices,
@@ -27,11 +29,16 @@ export const Route = createFileRoute("/")({
 });
 
 function Dashboard() {
+  const { isAuthenticated, isLoading } = useAppAuth();
   const [invoices, setInvoices] = useState<Invoice[]>([]);
 
   useEffect(() => {
+    if (!isAuthenticated) {
+      setInvoices([]);
+      return;
+    }
     setInvoices(getInvoices());
-  }, []);
+  }, [isAuthenticated]);
 
   const monthOptions = useMemo(() => {
     const months = Array.from(
@@ -117,6 +124,25 @@ function Dashboard() {
   }, [invoices]);
 
   const PIE_COLORS = ["#00E5FF", "#FF00D4", "#7C3AED", "#22D3EE"];
+
+  if (isLoading) {
+    return (
+      <div className={cn(PAGE_CONTAINER_CLASS, "pl-8 pb-8 sm:pb-10")}>
+        <p className="text-sm text-muted-foreground" role="status">Comprobando sesión…</p>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <div className={cn(PAGE_CONTAINER_CLASS, "pl-8 pb-8 sm:pb-10")}>
+        <AuthRequiredCard
+          title="Inicia sesión para consultar tus remitos"
+          description="Tus remitos, clientes y estadísticas están vinculados a tu cuenta."
+        />
+      </div>
+    );
+  }
 
   return (
     <div className={cn(PAGE_CONTAINER_CLASS, "pl-8 pb-8 sm:pb-10")}>

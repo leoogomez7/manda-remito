@@ -13,6 +13,7 @@ import {
 import appCss from "../styles.css?url";
 import { SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
+import { AuthDialogProvider } from "@/lib/auth-dialog";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider, useAppAuth } from "@/lib/auth";
 import { bootstrapCloudData, clearCloudSession, loadCachedCloudSnapshot } from "@/lib/cloud-sync";
@@ -145,23 +146,25 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <PlanStatusProvider>
-          <CloudDataBootstrap>
-            <SidebarProvider>
-              <div className="flex min-h-screen w-full">
-                <AppSidebar />
-                <div className="flex min-w-0 flex-1 flex-col">
-                  <AppHeader />
-                  <main className="min-w-0 flex-1">
-                    <Outlet />
-                  </main>
-                  <AppFooter />
+        <AuthDialogProvider>
+          <PlanStatusProvider>
+            <CloudDataBootstrap>
+              <SidebarProvider>
+                <div className="flex min-h-screen w-full">
+                  <AppSidebar />
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <AppHeader />
+                    <main className="min-w-0 flex-1">
+                      <Outlet />
+                    </main>
+                    <AppFooter />
+                  </div>
                 </div>
-              </div>
-              <Toaster theme="dark" position="top-right" richColors />
-            </SidebarProvider>
-          </CloudDataBootstrap>
-        </PlanStatusProvider>
+                <Toaster theme="dark" position="top-right" richColors />
+              </SidebarProvider>
+            </CloudDataBootstrap>
+          </PlanStatusProvider>
+        </AuthDialogProvider>
       </AuthProvider>
     </QueryClientProvider>
   );

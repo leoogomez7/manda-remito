@@ -1,6 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useState } from "react";
-import { Archive, BadgeCheck, LayoutDashboard, FileCheck, FilePlus2, LogOut, Mail, ShieldCheck, Trash2, UserRound, UserPlus, Users, WalletCards } from "lucide-react";
+import { Archive, BadgeCheck, LayoutDashboard, FileCheck, FilePlus2, LogOut, ShieldCheck, Trash2, UserRound, UserPlus, Users, WalletCards } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -14,18 +13,9 @@ import {
 } from "@/components/ui/sidebar";
 import logo from "@/assets/logo.png";
 import { useAppAuth } from "@/lib/auth";
-import { AUTH_CONFIG } from "@/lib/env";
+import { useAuthDialog } from "@/lib/auth-dialog";
 import { PAYMENT_PLANS } from "@/lib/plans";
 import { usePlanStatus } from "@/lib/plan-status";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 
 const items = [
   { title: "Menú principal", url: "/", icon: LayoutDashboard },
@@ -41,17 +31,12 @@ const items = [
 export function AppSidebar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { isMobile, setOpen, setOpenMobile } = useSidebar();
-  const { configured, isAuthenticated, login, register, logout, user } = useAppAuth();
+  const { configured, isAuthenticated, register, logout, user } = useAppAuth();
+  const { openLoginDialog } = useAuthDialog();
   const { subscription } = usePlanStatus();
-  const [authDialog, setAuthDialog] = useState(false);
-  const [authEmail, setAuthEmail] = useState("");
   const activePlan = PAYMENT_PLANS.find((plan) => plan.id === subscription?.planId);
   const planIsActive = Boolean(subscription && Date.parse(subscription.expiresAt) > Date.now());
 
-  const openLoginDialog = () => {
-    setAuthDialog(true);
-    setAuthEmail("");
-  };
   const closeSidebar = () => {
     if (isMobile) {
       setOpenMobile(false);
@@ -128,8 +113,18 @@ export function AppSidebar() {
                 const active = pathname === item.url;
                 return (
                   <SidebarMenuItem key={item.url}>
-                    <SidebarMenuButton asChild isActive={active} tooltip={item.title}>
-                      <Link to={item.url} className="flex items-center gap-3" onClick={closeSidebar}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={active}
+                      tooltip={item.title}
+                      className="data-[active=true]:bg-primary/15 data-[active=true]:font-semibold data-[active=true]:text-primary data-[active=true]:ring-1 data-[active=true]:ring-inset data-[active=true]:ring-primary/40 data-[active=true]:shadow-[0_0_16px_rgba(0,229,255,0.12)] data-[active=true]:hover:bg-primary/20 data-[active=true]:hover:text-primary"
+                    >
+                      <Link
+                        to={item.url}
+                        aria-current={active ? "page" : undefined}
+                        className="flex items-center gap-3"
+                        onClick={closeSidebar}
+                      >
                         <item.icon className="h-4 w-4" />
                         <span>{item.title}</span>
                       </Link>
@@ -160,56 +155,6 @@ export function AppSidebar() {
       </SidebarContent>
 
     </Sidebar>
-    <Dialog open={authDialog} onOpenChange={setAuthDialog}>
-      <DialogContent className="bg-background shadow-2xl sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle className="text-gradient">Iniciar sesión</DialogTitle>
-          <DialogDescription>
-            Ingresá tu correo para continuar con el acceso.
-          </DialogDescription>
-        </DialogHeader>
-        {configured ? (
-          <form
-            className="space-y-4"
-            onSubmit={(event) => {
-              event.preventDefault();
-              void login(authEmail);
-            }}
-          >
-            <div className="relative">
-              <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                type="email"
-                autoComplete="email"
-                placeholder="tu@correo.com"
-                value={authEmail}
-                onChange={(event) => setAuthEmail(event.target.value)}
-                className="pl-9"
-                required
-              />
-            </div>
-            <Button type="submit" className="w-full">
-              <UserRound className="mr-2 h-4 w-4" /> Continuar
-            </Button>
-            <p className="text-center text-xs text-muted-foreground">
-              ¿No tenés cuenta?{" "}
-              <button type="button" className="font-medium text-primary underline-offset-4 hover:underline" onClick={() => { setAuthDialog(false); void register(); }}>
-                Crear cuenta
-              </button>
-            </p>
-            {!AUTH_CONFIG.emailConnectionId && (
-              <p className="text-center text-xs text-amber-300">
-                Falta configurar AUTH_CONNECTION_ID en Vercel para usar el flujo de email personalizado.
-              </p>
-            )}
-          </form>
-        ) : (
-          <p className="rounded-xl border border-border/60 bg-background/50 p-3 text-sm text-muted-foreground">
-            Kinde todavía no está configurado en este deployment. Revisá DOMAIN_USER y AUTH_USER en Vercel y volvé a desplegar.
-          </p>
-        )}
-      </DialogContent>
-    </Dialog>
     </>
   );
 }

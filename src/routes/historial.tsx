@@ -5,6 +5,7 @@ import { BadgeCheck, Download, FileText, Plus, Printer, Search, Trash2, X } from
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { IconActionButton } from "@/components/icon-action-button";
+import { ListPagination } from "@/components/list-pagination";
 import { PAGE_CONTAINER_CLASS } from "@/lib/utils";
 import { toast } from "sonner";
 import { useAppAuth } from "@/lib/auth";
@@ -27,6 +28,7 @@ import {
   type Invoice,
 } from "@/lib/invoices";
 import { flushCloudChanges } from "@/lib/cloud-sync";
+import { usePagination } from "@/hooks/use-pagination";
 
 const sampleHistorialInvoices: Invoice[] = [
   {
@@ -139,6 +141,7 @@ function HistorialPage() {
         PAYMENT_LABEL[i.paymentMethod].toLowerCase().includes(term),
     );
   }, [list, q]);
+  const { page, pageCount, pageItems: pageInvoices, setPage } = usePagination(filtered);
 
   const handleDelete = (id: string) => {
     if (id.startsWith("__sample")) return;
@@ -231,7 +234,10 @@ function HistorialPage() {
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={q}
-              onChange={(e) => setQ(e.target.value)}
+              onChange={(e) => {
+                setQ(e.target.value);
+                setPage(1);
+              }}
               placeholder="Buscar por número, cliente..."
               className="pl-9"
             />
@@ -272,7 +278,7 @@ function HistorialPage() {
 
             <tbody>
               <AnimatePresence initial={false}>
-                {filtered.map((i) => (
+                {pageInvoices.map((i) => (
                   <motion.tr
                     key={i.id}
                     initial={{ opacity: 0 }}
@@ -354,7 +360,7 @@ function HistorialPage() {
 
           {/* Mobile cards */}
           <div className="divide-y divide-cyan-400/30 md:hidden">
-            {filtered.map((i) => (
+            {pageInvoices.map((i) => (
               <div key={i.id} className="min-w-0 p-4">
                 <div className="flex min-w-0 flex-col gap-3">
                   <div className="min-w-0">
@@ -412,6 +418,15 @@ function HistorialPage() {
             ))}
           </div>
         </div>
+      )}
+      {filtered.length > 0 && (
+        <ListPagination
+          itemCount={filtered.length}
+          itemLabel="remitos"
+          page={page}
+          pageCount={pageCount}
+          onPageChange={setPage}
+        />
       )}
 
       <Dialog open={invoiceToDelete !== null} onOpenChange={(open) => !open && !movingToTrash && setInvoiceToDelete(null)}>

@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAppAuth } from "@/lib/auth";
+import { useAuthDialog } from "@/lib/auth-dialog";
 import { usePlanStatus } from "@/lib/plan-status";
 import { PAYMENT_PLANS, formatPlanPrice, type PaymentPlanId } from "@/lib/plans";
 import { PAGE_CONTAINER_CLASS } from "@/lib/utils";
@@ -34,7 +35,8 @@ export const Route = createFileRoute("/planes")({
 function PlanesPage() {
   const navigate = useNavigate();
   const { payment, payment_id: paymentId } = Route.useSearch();
-  const { getIdToken } = useAppAuth();
+  const { getIdToken, isAuthenticated, isLoading: authLoading } = useAppAuth();
+  const { openLoginDialog } = useAuthDialog();
   const { subscription, setSubscription: setSharedSubscription } = usePlanStatus();
   const [loading, setLoading] = useState(true);
   const [buyingPlan, setBuyingPlan] = useState<PaymentPlanId | null>(null);
@@ -56,8 +58,13 @@ function PlanesPage() {
   };
 
   useEffect(() => {
+    if (authLoading) return;
+    if (!isAuthenticated) {
+      setLoading(false);
+      return;
+    }
     void loadSubscription().catch((error) => toast.error(error instanceof Error ? error.message : "No se pudo consultar el plan.")).finally(() => setLoading(false));
-  }, [getIdToken]);
+  }, [authLoading, getIdToken, isAuthenticated]);
 
   useEffect(() => {
     if (!payment || !paymentId) return;
@@ -98,6 +105,10 @@ function PlanesPage() {
   }, [payment, paymentId, getIdToken, navigate]);
 
   const buyPlan = async (planId: PaymentPlanId) => {
+    if (!isAuthenticated) {
+      openLoginDialog();
+      return;
+    }
     setBuyingPlan(planId);
     try {
       const token = await getIdToken();
@@ -118,6 +129,10 @@ function PlanesPage() {
   };
 
   const redeemPromoCode = async (planId: PaymentPlanId) => {
+    if (!isAuthenticated) {
+      openLoginDialog();
+      return;
+    }
     setRedeemingPlan(planId);
     try {
       const token = await getIdToken();
@@ -151,6 +166,7 @@ function PlanesPage() {
         <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">Membresía</p>
         <h1 className="mt-1 text-3xl font-bold"><span className="text-gradient">Planes de pago</span></h1>
         <p className="mt-2 text-sm text-muted-foreground">Los planes son de pago único, sin renovación automática. Incluyen generación ilimitada de remitos durante su vigencia.</p>
+        <p className="mt-2 text-xs text-muted-foreground">Sin un plan activo, puedes seguir generando remitos pagando $ 2.000 ARS por cada uno.</p>
       </div>
 
       {verifying && <div className="mb-5 rounded-xl border border-(--neon-cyan)/30 bg-card/50 p-4 text-sm">Verificando el pago y activando el plan…</div>}
@@ -223,7 +239,6 @@ function PlanesPage() {
           );
         })}
       </div>
-      <p className="mt-5 text-xs text-muted-foreground">Sin un plan activo, puedes seguir generando remitos pagando $ 2.000 ARS por cada uno.</p>
     </div>
   );
 }

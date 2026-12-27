@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Archive, FileText, Pencil, Plus, Search, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { IconActionButton } from "@/components/icon-action-button";
+import { ListPagination } from "@/components/list-pagination";
 import { Input } from "@/components/ui/input";
 import { PAGE_CONTAINER_CLASS } from "@/lib/utils";
 import { toast } from "sonner";
@@ -17,6 +18,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { formatMoney, getDrafts, moveDraftToTrash, PAYMENT_LABEL, saveDraft, type Invoice } from "@/lib/invoices";
+import { usePagination } from "@/hooks/use-pagination";
 
 const sampleDraft: Invoice = {
   id: "__sample-draft",
@@ -118,6 +120,7 @@ function BorradoresPage() {
       draft.type.toLowerCase().includes(term)
     );
   });
+  const { page, pageCount, pageItems: pageDrafts, setPage } = usePagination(filtered);
 
   const handleDelete = (id: string) => {
     if (id.startsWith("__sample")) return;
@@ -150,7 +153,10 @@ function BorradoresPage() {
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={q}
-              onChange={(e) => setQ(e.target.value)}
+              onChange={(e) => {
+                setQ(e.target.value);
+                setPage(1);
+              }}
               placeholder="Buscar borradores..."
               className="pl-9"
             />
@@ -183,7 +189,7 @@ function BorradoresPage() {
                 </tr>
               </thead>
               <tbody>
-                {filtered.map((draft) => (
+                {pageDrafts.map((draft) => (
                   <tr key={draft.id} className="border-t border-border/40 hover:bg-card/40">
                     <td className="px-4 py-3 font-mono text-color:var(--neon-cyan)">
                       <div className="flex items-center justify-center gap-2">
@@ -230,7 +236,7 @@ function BorradoresPage() {
             </table>
 
             <div className="divide-y divide-cyan-400/30 md:hidden">
-              {filtered.map((draft) => (
+              {pageDrafts.map((draft) => (
                 <div key={draft.id} className="min-w-0 p-4">
                   <div className="flex min-w-0 flex-col gap-3">
                     <div>
@@ -271,6 +277,15 @@ function BorradoresPage() {
           </div>
           </div>
         </div>
+      )}
+      {filtered.length > 0 && (
+        <ListPagination
+          itemCount={filtered.length}
+          itemLabel="borradores"
+          page={page}
+          pageCount={pageCount}
+          onPageChange={setPage}
+        />
       )}
 
       <Dialog open={draftToDelete !== null} onOpenChange={(open) => !open && setDraftToDelete(null)}>

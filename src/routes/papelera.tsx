@@ -4,6 +4,7 @@ import { CalendarClock, RotateCcw, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { IconActionButton } from "@/components/icon-action-button";
+import { ListPagination } from "@/components/list-pagination";
 import { PAGE_CONTAINER_CLASS } from "@/lib/utils";
 import {
   Dialog,
@@ -22,6 +23,7 @@ import {
   restoreTrashEntry,
   type TrashEntry,
 } from "@/lib/invoices";
+import { usePagination } from "@/hooks/use-pagination";
 
 export const Route = createFileRoute("/papelera")({
   component: PapeleraPage,
@@ -37,6 +39,7 @@ export const Route = createFileRoute("/papelera")({
 function PapeleraPage() {
   const [entries, setEntries] = useState<TrashEntry[]>([]);
   const [entryToDelete, setEntryToDelete] = useState<string | null>(null);
+  const { page, pageCount, pageItems: pageEntries, setPage } = usePagination(entries);
 
   const refreshEntries = () => setEntries(getTrash());
 
@@ -97,7 +100,7 @@ function PapeleraPage() {
                 </tr>
               </thead>
               <tbody>
-                {entries.map((entry) => {
+                {pageEntries.map((entry) => {
                   const record = entry.records[0];
                   const expiry = new Date(Date.parse(entry.deletedAt) + 5 * 24 * 60 * 60 * 1000);
                   const daysLeft = Math.max(1, Math.ceil((expiry.getTime() - Date.now()) / (24 * 60 * 60 * 1000)));
@@ -136,7 +139,7 @@ function PapeleraPage() {
             </table>
           </div>
           <div className="divide-y divide-cyan-400/30 md:hidden">
-            {entries.map((entry) => {
+            {pageEntries.map((entry) => {
               const record = entry.records[0];
               const expiry = new Date(Date.parse(entry.deletedAt) + 5 * 24 * 60 * 60 * 1000);
               const daysLeft = Math.max(1, Math.ceil((expiry.getTime() - Date.now()) / (24 * 60 * 60 * 1000)));
@@ -174,6 +177,15 @@ function PapeleraPage() {
             })}
           </div>
         </div>
+      )}
+      {entries.length > 0 && (
+        <ListPagination
+          itemCount={entries.length}
+          itemLabel="elementos"
+          page={page}
+          pageCount={pageCount}
+          onPageChange={setPage}
+        />
       )}
 
       <Dialog open={entryToDelete !== null} onOpenChange={(open) => !open && setEntryToDelete(null)}>

@@ -16,10 +16,13 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useAppAuth } from "@/lib/auth";
+import { AuthRequiredCard } from "@/components/auth-required-card";
+import { ListPagination } from "@/components/list-pagination";
 import { emptyClient, getSavedClients, mergeClientsWithInvoices, removeClientFromAgenda, sameClient, saveClient, type ClientData } from "@/lib/clients";
 import { getBusinessProfile } from "@/lib/business";
 import { formatMoney, getInvoices, saveInvoices, type Currency, type Invoice } from "@/lib/invoices";
 import { PAGE_CONTAINER_CLASS } from "@/lib/utils";
+import { usePagination } from "@/hooks/use-pagination";
 
 export const Route = createFileRoute("/clientes")({
   component: ClientesPage,
@@ -35,7 +38,7 @@ export const Route = createFileRoute("/clientes")({
 const currencies: Currency[] = ["ARS", "USD"];
 
 function ClientesPage() {
-  const { user, isAuthenticated, login } = useAppAuth();
+  const { user, isAuthenticated } = useAppAuth();
   const [savedClients, setSavedClients] = useState(() => getSavedClients(user?.email));
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [query, setQuery] = useState("");
@@ -49,7 +52,6 @@ function ClientesPage() {
     if (!isAuthenticated) {
       setSavedClients([]);
       setInvoices([]);
-      toast.error("Inicia sesión para consultar tus clientes.");
       return;
     }
     setSavedClients(getSavedClients(user?.email));
@@ -65,6 +67,7 @@ function ClientesPage() {
     return !term || [client.name, client.email, client.phone, client.cuit]
       .some((value) => value.toLowerCase().includes(term));
   });
+  const { page, pageCount, pageItems: pageClients, setPage } = usePagination(filteredClients);
 
   const invoicesForClient = (client: ClientData) => invoices.filter((invoice) => sameClient(client, invoice.client));
   const openNewClient = () => {
@@ -124,11 +127,10 @@ function ClientesPage() {
   if (!isAuthenticated) {
     return (
       <div className={PAGE_CONTAINER_CLASS}>
-        <section className="glass mx-auto max-w-lg rounded-2xl border border-destructive/30 p-6 text-center">
-          <h1 className="text-xl font-semibold">Inicia sesión para consultar tus clientes</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Tu agenda y los remitos asociados están vinculados a tu cuenta.</p>
-          <Button className="mt-4" onClick={() => void login()}>Iniciar sesión</Button>
-        </section>
+        <AuthRequiredCard
+          title="Inicia sesión para consultar tus clientes"
+          description="Tu agenda y los remitos asociados están vinculados a tu cuenta."
+        />
       </div>
     );
   }
@@ -160,7 +162,15 @@ function ClientesPage() {
           </Button>
           <div className="relative w-full sm:w-72">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar clientes..." className="pl-9" />
+            <Input
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setPage(1);
+              }}
+              placeholder="Buscar clientes..."
+              className="pl-9"
+            />
           </div>
         </div>
       </div>
@@ -185,7 +195,7 @@ function ClientesPage() {
                 </tr>
               </thead>
               <tbody>
-                {filteredClients.map((client, index) => {
+                {pageClients.map((client, index) => {
                   const relatedInvoices = invoicesForClient(client);
                   const saved = savedClients.find((item) => sameClient(item.client, client));
                   return (
@@ -221,7 +231,7 @@ function ClientesPage() {
             </table>
           </div>
           <div className="divide-y divide-cyan-400/30 md:hidden">
-            {filteredClients.map((client, index) => {
+            {pageClients.map((client, index) => {
               const relatedInvoices = invoicesForClient(client);
               const saved = savedClients.find((item) => sameClient(item.client, client));
               return (
@@ -260,6 +270,15 @@ function ClientesPage() {
             })}
           </div>
         </div>
+      )}
+      {filteredClients.length > 0 && (
+        <ListPagination
+          itemCount={filteredClients.length}
+          itemLabel="clientes"
+          page={page}
+          pageCount={pageCount}
+          onPageChange={setPage}
+        />
       )}
 
       <Dialog open={clientDialogOpen} onOpenChange={setClientDialogOpen}>
