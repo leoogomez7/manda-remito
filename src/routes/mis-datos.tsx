@@ -80,7 +80,6 @@ function MisDatosPage() {
       <div className={cn(PAGE_CONTAINER_CLASS, "pl-8")}>
         <AuthRequiredCard
           title="Inicia sesión para consultar tus datos"
-          description="Los datos de tu empresa y el logo se guardan en tu cuenta."
         />
       </div>
     );

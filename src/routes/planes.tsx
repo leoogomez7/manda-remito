@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { BadgeCheck, CalendarClock, Crown, Gem, Medal, Shield, Sparkles } from "lucide-react";
+import { BadgeCheck, CalendarClock, CircleDollarSign, Crown, Gem, Medal, Shield, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -166,7 +166,16 @@ function PlanesPage() {
         <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">Membresía</p>
         <h1 className="mt-1 text-3xl font-bold"><span className="text-gradient">Planes de pago</span></h1>
         <p className="mt-2 text-sm text-muted-foreground">Los planes son de pago único, sin renovación automática. Incluyen generación ilimitada de remitos durante su vigencia.</p>
-        <p className="mt-2 text-xs text-muted-foreground">Sin un plan activo, puedes seguir generando remitos pagando $ 2.000 ARS por cada uno.</p>
+        <div className="mt-4 flex items-center gap-3 rounded-xl border border-(--neon-cyan)/40 bg-linear-to-r from-(--neon-cyan)/15 via-(--neon-cyan)/5 to-(--neon-fuchsia)/10 p-4 shadow-[0_0_20px_rgba(0,229,255,0.08)]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-(--neon-cyan)/15 text-(--neon-cyan)">
+            <CircleDollarSign className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <p className="text-sm font-medium text-foreground">
+            Sin un plan activo, puedes seguir generando remitos pagando{" "}
+            <strong className="whitespace-nowrap text-(--neon-cyan)">$ 2.000 ARS</strong>{" "}
+            por cada uno.
+          </p>
+        </div>
       </div>
 
       {verifying && <div className="mb-5 rounded-xl border border-(--neon-cyan)/30 bg-card/50 p-4 text-sm">Verificando el pago y activando el plan…</div>}

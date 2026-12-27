@@ -129,7 +129,6 @@ function ClientesPage() {
       <div className={PAGE_CONTAINER_CLASS}>
         <AuthRequiredCard
           title="Inicia sesión para consultar tus clientes"
-          description="Tu agenda y los remitos asociados están vinculados a tu cuenta."
         />
       </div>
     );

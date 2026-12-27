@@ -13,8 +13,6 @@ export function ListPagination({
   pageCount: number;
   onPageChange: (page: number) => void;
 }) {
-  if (pageCount <= 1) return null;
-
   const firstItem = (page - 1) * 10 + 1;
   const lastItem = Math.min(page * 10, itemCount);
 
