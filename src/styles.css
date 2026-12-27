@@ -187,9 +187,14 @@
   }
   .text-gradient {
     background: var(--gradient-neon);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--foreground);
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .text-gradient {
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
   }
   .glow-cyan { box-shadow: var(--glow-cyan); }
   .glow-fuchsia { box-shadow: var(--glow-fuchsia); }
