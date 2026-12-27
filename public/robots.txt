@@ -3,3 +3,4 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://manda-remito.vercel.app/sitemap.xml
+Agentmap: https://manda-remito.vercel.app/.well-known/ard.json

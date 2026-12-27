@@ -10,6 +10,14 @@
       "destination": "/sitemap.xml"
     },
     {
+      "source": "/llms.txt",
+      "destination": "/llms.txt"
+    },
+    {
+      "source": "/.well-known/ard.json",
+      "destination": "/.well-known/ard.json"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

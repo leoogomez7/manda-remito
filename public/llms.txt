@@ -1,0 +1,14 @@
+# Manda Remito
+
+Manda Remito is an online tool for creating delivery receipts and payment receipts. Users can manage clients, record items and payments, and download professional PDF documents.
+
+## Main pages
+
+- [Home](https://manda-remito.vercel.app/): Dashboard and application overview.
+- [Create a receipt](https://manda-remito.vercel.app/nueva): Create a delivery or payment receipt.
+- [Plans](https://manda-remito.vercel.app/planes): View available account plans.
+
+## Site information
+
+- [Sitemap](https://manda-remito.vercel.app/sitemap.xml)
+- [Robots policy](https://manda-remito.vercel.app/robots.txt)

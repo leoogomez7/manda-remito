@@ -188,13 +188,14 @@ function Dashboard() {
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                Seleccionar mes
+                <label htmlFor="dashboard-month">Seleccionar mes</label>
               </h3>
               <p className="text-xs text-muted-foreground">
                 Ver total remitido y cantidad de remitos por moneda.
               </p>
             </div>
             <select
+              id="dashboard-month"
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
               className="rounded-2xl border border-border/60 bg-background/80 px-4 py-2 text-sm text-foreground outline-none transition-colors focus:border-(--neon-cyan)/80"
