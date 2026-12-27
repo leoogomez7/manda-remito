@@ -328,14 +328,21 @@ export async function generateInvoicePdf(invoice: Invoice, currentBusinessProfil
   }
 
   // Footer
+  doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
   doc.setTextColor(MUTED);
-  doc.text(
-    `${BUSINESS.brand} • Remito generado con ${BUSINESS.brand}`,
-    pageW / 2,
-    pageH - 24,
-    { align: "center" },
-  );
+  const footerText = "Remito generado con Manda Remito";
+  const footerY = pageH - 24;
+  const footerWidth = doc.getTextWidth(footerText);
+  doc.text(footerText, pageW / 2, footerY, { align: "center" });
+  doc.link((pageW - footerWidth) / 2, footerY - 8, footerWidth, 10, {
+    url: "https://manda-remito.vercel.app",
+  });
+  doc.setFont("helvetica", "bold");
+  doc.setTextColor("#555");
+  doc.text("Documento no válido como factura", pageW / 2, pageH - 40, {
+    align: "center",
+  });
 
   return doc;
 }
