@@ -187,9 +187,9 @@ function Dashboard() {
         >
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
                 <label htmlFor="dashboard-month">Seleccionar mes</label>
-              </h3>
+              </h2>
               <p className="text-xs text-muted-foreground">
                 Ver total remitido y cantidad de remitos por moneda.
               </p>
@@ -256,9 +256,9 @@ function Dashboard() {
           transition={{ delay: 0.15 }}
           className="glass border-gradient rounded-2xl p-5"
         >
-          <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
             Métodos de pago
-          </h3>
+          </h2>
           <div className="space-y-3 text-sm">
             {byMethod.map((method) => (
               <div

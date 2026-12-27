@@ -134,7 +134,7 @@ const initial: FormState = {
   items: [emptyItem()],
 };
 
-export function NuevaFactura() {
+function NuevaFactura() {
   const navigate = useNavigate();
   const { settleInvoiceId: requestedSettlementId, payment: paymentResult, payment_id: paymentId } = Route.useSearch();
   const { user, getIdToken } = useAppAuth();

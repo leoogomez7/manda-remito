@@ -8,10 +8,10 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 export default defineConfig({
   envPrefix: ["VITE_", "DOMAIN_USER", "AUTH_USER", "CODE_ORG", "AUTH_CONNECTION_ID"],
   plugins: [
+    tanstackRouter({ target: "react", autoCodeSplitting: true }),
     react(),
     tsconfigPaths(),
     tailwindcss(),
-    tanstackRouter(),
   ],
 
   resolve: {
